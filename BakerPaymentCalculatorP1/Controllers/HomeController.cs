@@ -18,6 +18,23 @@ namespace BakerPaymentCalculatorP1.Controllers
             return View(new CarPaymentModel());
         }
 
+        [HttpPost]
+        public IActionResult Index(CarPaymentModel model, string submit)
+        {
+            if (submit == "Clear")
+            {
+                ModelState.Clear();
+                return View(new CarPaymentModel());
+            }
+
+            if (ModelState.IsValid)
+            {
+                model.CalculateMonthlyPayment();
+            }
+
+            return View(model);
+        }
+
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {

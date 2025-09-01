@@ -3,6 +3,7 @@
 public class CarPaymentModel
 {
 
+
     public decimal PurchasePrice { get; set; } = 0;
 
     public double InterestRate { get; set; } = 0;
