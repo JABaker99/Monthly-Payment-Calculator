@@ -5,10 +5,17 @@
 
 <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
 <link rel="stylesheet" href="~/css/site.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 
 <div class="container mt-5">
     
+    <div class="jumbotron bg-teal text-white p-4 rounded text-center">
+        <h1 class="display-1">
+            <i class="fa-solid fa-car fa-xl" style="color: #ffffff;"></i> Payment Calculator
+        </h1>
+    </div>
+
     <form asp-action="Index" method="post">
 
         <div class="row">
@@ -20,9 +27,9 @@
                 <span asp-validation-for="PurchasePrice" class="text-danger"></span>
             </div>
         </div>
-        
+
         <div class="row">
-            <label asp-for="InterestRate" type="number" step="0.01"  class="form-label"></label>
+            <label asp-for="InterestRate" type="number" step="0.01" class="form-label"></label>
             <div class="col-sm-12 col-md-6">
                 <input asp-for="InterestRate" class="form-control"/>
             </div>
@@ -40,14 +47,14 @@
                 <span asp-validation-for="Years" class="text-danger"></span>
             </div>
         </div>
-        
+
         <div class="col-12 mt-3">
             <h4 class="d-flex flex-column flex-md-row">
                 <span class="me-md-2">Monthly Payment:</span>
                 <span>$@Model.MonthlyPayment.ToString("F2")</span>
             </h4>
         </div>
-        
+
         <div class="col-12 d-flex gap-2">
             <button type="submit" name="submit" value="Calculate" class="btn btn-teal">
                 Calculate
