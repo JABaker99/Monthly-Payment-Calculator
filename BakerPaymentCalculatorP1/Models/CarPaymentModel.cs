@@ -31,7 +31,7 @@ public class CarPaymentModel
     /// </value>
     [Required(ErrorMessage = "Interest Rate is required")]
     [Range(0.01, 19.99, ErrorMessage = "Rate must be above 0 and below 20")]
-    public double InterestRate { get; set; } = 0;
+    public double InterestRate { get; set; }
 
     /// <summary>
     /// Gets or sets the years.

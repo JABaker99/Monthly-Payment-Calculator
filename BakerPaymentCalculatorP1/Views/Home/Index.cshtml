@@ -7,7 +7,6 @@
 <link rel="stylesheet" href="~/css/site.css" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
-
 <div class="container mt-5">
     
     <div class="jumbotron bg-teal text-white p-4 rounded text-center">
@@ -21,7 +20,7 @@
         <div class="row">
             <label asp-for="PurchasePrice" type="number" class="form-label"></label>
             <div class="col-sm-12 col-md-6">
-                <input asp-for="PurchasePrice" class="form-control"/>
+                <input asp-for="PurchasePrice" class="form-control" value="@(Model.PurchasePrice == 0 ? "" : Model.PurchasePrice)" />
             </div>
             <div class="col-sm-12 col-md-6">
                 <span asp-validation-for="PurchasePrice" class="text-danger"></span>
@@ -31,7 +30,7 @@
         <div class="row">
             <label asp-for="InterestRate" type="number" step="0.01" class="form-label"></label>
             <div class="col-sm-12 col-md-6">
-                <input asp-for="InterestRate" class="form-control"/>
+                <input asp-for="InterestRate" class="form-control" value="@(Model.InterestRate == 0 ? "" : Model.InterestRate.ToString())" />
             </div>
             <div class="col-sm-12 col-md-6">
                 <span asp-validation-for="InterestRate" class="text-danger"></span>
@@ -41,7 +40,7 @@
         <div class="row">
             <label asp-for="Years" type="number" class="form-label"></label>
             <div class="col-sm-12 col-md-6">
-                <input asp-for="Years" class="form-control"/>
+                <input asp-for="Years" class="form-control" value="@(Model.Years == 0 ? "" : Model.Years.ToString())"/>
             </div>
             <div class="col-sm-12 col-md-6">
                 <span asp-validation-for="Years" class="text-danger"></span>
@@ -65,7 +64,6 @@
         </div>
 
     </form>
-
 
 </div>
 
