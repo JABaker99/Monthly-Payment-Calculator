@@ -21,8 +21,16 @@ public class CarPaymentModel
 
     public void CalculateMonthlyPayment()
     {
-        MonthlyPayment = 0.00m;
-        Console.WriteLine("Calculating Monthly Payment");
+        double monthlyRate = (InterestRate / 100) / 12;
+        int months = Years * 12;
 
+        if (monthlyRate == 0)
+        {
+            MonthlyPayment = PurchasePrice / months;
+        }
+        else
+        {
+            MonthlyPayment = PurchasePrice * (decimal)(monthlyRate / (1 - Math.Pow(1 + monthlyRate, -months)));
+        }
     }
 }
