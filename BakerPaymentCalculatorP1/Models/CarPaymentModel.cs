@@ -12,12 +12,14 @@ namespace BakerPaymentCalculatorP1.Models;
 /// </summary>
 public class CarPaymentModel
 {
+    private const double PercentDivisor = 100.0;
+    private const int MonthsPerYear = 12;
 
     /// <summary>
     /// Gets or sets the purchase price.
     /// </summary>
     /// <value>
-    /// The purchase price.
+    /// The purchase price. Range is between 0.01 and above
     /// </value>
     [Required(ErrorMessage = "Purchase Price is required")]
     [Range(0.01, double.MaxValue, ErrorMessage = "Price must be greater than 0")]
@@ -27,17 +29,17 @@ public class CarPaymentModel
     /// Gets or sets the interest rate.
     /// </summary>
     /// <value>
-    /// The interest rate.
+    /// The interest rate. Range is between 0.01 and 19.99
     /// </value>
     [Required(ErrorMessage = "Interest Rate is required")]
     [Range(0.01, 19.99, ErrorMessage = "Rate must be above 0 and below 20")]
-    public double InterestRate { get; set; }
+    public double InterestRate { get; set; } = 0;
 
     /// <summary>
     /// Gets or sets the years.
     /// </summary>
     /// <value>
-    /// The years.
+    /// The years. Range is between 1 and 7.
     /// </value>
     [Required(ErrorMessage = "Number of Years is required")]
     [Range(1, 7, ErrorMessage = "Number of years must be between 1 and 7")]
@@ -56,8 +58,8 @@ public class CarPaymentModel
     /// </summary>
     public void CalculateMonthlyPayment()
     {
-        double monthlyRate = (InterestRate / 100) / 12;
-        int months = Years * 12;
+        double monthlyRate = (InterestRate / PercentDivisor) / MonthsPerYear;
+        int months = Years * MonthsPerYear;
 
         if (monthlyRate == 0)
         {

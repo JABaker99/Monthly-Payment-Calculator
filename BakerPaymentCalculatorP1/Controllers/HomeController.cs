@@ -12,19 +12,6 @@ namespace BakerPaymentCalculatorP1.Controllers
     /// </summary>
     public class HomeController : Controller
     {
-        /// <summary>
-        /// The logger
-        /// </summary>
-        private readonly ILogger<HomeController> _logger;
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="HomeController"/> class.
-        /// </summary>
-        /// <param name="logger">The logger.</param>
-        public HomeController(ILogger<HomeController> logger)
-        {
-            _logger = logger;
-        }
 
         /// <summary>
         /// Restarts from a new CarPaymentModel. Which is a new page with blank inputs.
